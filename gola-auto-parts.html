@@ -1,0 +1,1515 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="midnight">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>GOLA Auto Parts</title>
+    <script>
+        const themeNames = ['midnight', 'industrial', 'light', 'forest', 'cyberpunk'];
+        const savedTheme = localStorage.getItem('gola_theme');
+        if (themeNames.includes(savedTheme)) {
+            document.documentElement.dataset.theme = savedTheme;
+        }
+    </script>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brandDark: 'var(--color-bg)',
+                        brandBackgroundSecondary: 'var(--color-bg-secondary)',
+                        brandCard: 'var(--color-card)',
+                        brandCardElevated: 'var(--color-card-elevated)',
+                        brandInput: 'var(--color-input-bg)',
+                        brandNav: 'var(--color-nav-bg)',
+                        brandModal: 'var(--color-modal-bg)',
+                        brandAccent: 'var(--color-accent)',
+                        brandAccentSecondary: 'var(--color-accent-secondary)',
+                        brandSuccess: 'var(--color-success)',
+                        brandWarning: 'var(--color-warning)',
+                        brandDanger: 'var(--color-danger)',
+                        brandInfo: 'var(--color-info)',
+                        brandNeutral: 'var(--color-neutral)',
+                        brandText: 'var(--color-text-muted)',
+                        brandTextSecondary: 'var(--color-text-secondary)',
+                        brandTextDisabled: 'var(--color-text-disabled)',
+                        brandTextHighlight: 'var(--color-text)',
+                        brandBorder: 'var(--color-border)',
+                        brandCardBorder: 'var(--color-card-border)',
+                        brandInputBorder: 'var(--color-input-border)',
+                        brandDivider: 'var(--color-divider)'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --font-heading: Inter, "Segoe UI", Arial, sans-serif;
+            --font-body: Inter, "Segoe UI", Arial, sans-serif;
+            --font-label: Inter, "Segoe UI", Arial, sans-serif;
+            --radius-card: 16px;
+            --radius-btn: 16px;
+            --radius-modal: 24px;
+            --border-weight: 1px;
+            --shadow-card: 0 8px 18px -8px rgba(2, 6, 23, 0.55);
+            --shadow-button: 0 3px 8px -4px rgba(2, 6, 23, 0.5);
+            --shadow-focus: 0 0 0 3px rgba(245, 158, 11, 0.28);
+            --color-bg: #0F172A;
+            --color-bg-secondary: #111C30;
+            --color-card: #1E293B;
+            --color-card-elevated: #26354A;
+            --color-input-bg: #152136;
+            --color-nav-bg: rgba(30, 41, 59, 0.96);
+            --color-modal-bg: #1E293B;
+            --color-overlay: rgba(2, 6, 23, 0.82);
+            --color-text: #F8FAFC;
+            --color-text-secondary: #E2E8F0;
+            --color-text-muted: #94A3B8;
+            --color-text-disabled: #64748B;
+            --color-placeholder: #7B8BA3;
+            --color-accent: #F59E0B;
+            --color-accent-secondary: #60A5FA;
+            --color-on-accent: #0F172A;
+            --color-success: #4ADE80;
+            --color-success-soft: rgba(74, 222, 128, 0.12);
+            --color-success-border: rgba(74, 222, 128, 0.28);
+            --color-warning: #FBBF24;
+            --color-warning-soft: rgba(251, 191, 36, 0.12);
+            --color-warning-border: rgba(251, 191, 36, 0.28);
+            --color-danger: #F87171;
+            --color-danger-soft: rgba(248, 113, 113, 0.12);
+            --color-danger-border: rgba(248, 113, 113, 0.28);
+            --color-info: #60A5FA;
+            --color-info-soft: rgba(96, 165, 250, 0.12);
+            --color-neutral: #94A3B8;
+            --color-border: #334155;
+            --color-card-border: #334155;
+            --color-input-border: #475569;
+            --color-focus-border: #F59E0B;
+            --color-divider: #334155;
+            --color-nav-active: #F59E0B;
+            --color-nav-inactive: #94A3B8;
+            --gradient-feature: linear-gradient(135deg, #1E3A8A, #1E293B);
+            --color-scheme: dark;
+        }
+        :root[data-theme="midnight"] {
+            --color-bg: #0F172A; --color-bg-secondary: #111C30; --color-card: #1E293B; --color-card-elevated: #26354A;
+            --color-input-bg: #152136; --color-nav-bg: rgba(30, 41, 59, 0.96); --color-modal-bg: #1E293B;
+            --color-accent: #F59E0B; --color-accent-secondary: #60A5FA; --color-text: #F8FAFC;
+            --color-text-secondary: #E2E8F0; --color-text-muted: #94A3B8; --color-text-disabled: #64748B; --color-placeholder: #7B8BA3;
+            --color-border: #334155; --color-card-border: #334155; --color-input-border: #475569; --color-focus-border: #F59E0B; --color-divider: #334155;
+            --color-nav-active: #F59E0B; --color-nav-inactive: #94A3B8; --color-on-accent: #0F172A;
+            --gradient-feature: linear-gradient(135deg, #1E3A8A, #1E293B);
+            --color-scheme: dark;
+            --font-heading: Inter, "Segoe UI", Arial, sans-serif; --font-body: Inter, "Segoe UI", Arial, sans-serif; --font-label: Inter, "Segoe UI", Arial, sans-serif;
+            --radius-card: 16px; --radius-btn: 16px; --radius-modal: 24px; --border-weight: 1px;
+            --shadow-card: 0 4px 6px -1px rgba(0, 0, 0, 0.3); --shadow-button: 0 4px 6px -1px rgba(0, 0, 0, 0.3); --shadow-focus: 0 0 0 3px rgba(245, 158, 11, 0.28);
+        }
+        :root[data-theme="industrial"] {
+            --color-bg: #18181B; --color-bg-secondary: #202024; --color-card: #27272A; --color-card-elevated: #323238;
+            --color-input-bg: #202024; --color-nav-bg: rgba(39, 39, 42, 0.97); --color-modal-bg: #27272A;
+            --color-accent: #EA580C; --color-accent-secondary: #FBBF24; --color-text: #FAFAFA;
+            --color-text-secondary: #E4E4E7; --color-text-muted: #A1A1AA; --color-text-disabled: #71717A; --color-placeholder: #8A8A92;
+            --color-border: #52525B; --color-card-border: #52525B; --color-input-border: #71717A; --color-focus-border: #FB923C; --color-divider: #3F3F46;
+            --color-nav-active: #FB923C; --color-nav-inactive: #A1A1AA; --color-on-accent: #18181B;
+            --gradient-feature: linear-gradient(135deg, #3F3F46, #27272A);
+            --color-scheme: dark;
+            --font-heading: "Courier New", monospace; --font-body: "Courier New", monospace; --font-label: "Courier New", monospace;
+            --radius-card: 0px; --radius-btn: 0px; --radius-modal: 0px; --border-weight: 2px;
+            --shadow-card: none; --shadow-button: none; --shadow-focus: 0 0 0 3px rgba(251, 146, 60, 0.28);
+        }
+        :root[data-theme="light"] {
+            --color-bg: #F8FAFC; --color-bg-secondary: #F1F5F9; --color-card: #FFFFFF; --color-card-elevated: #FFFFFF;
+            --color-input-bg: #F8FAFC; --color-nav-bg: rgba(255, 255, 255, 0.97); --color-modal-bg: #FFFFFF;
+            --color-accent: #2563EB; --color-accent-secondary: #0F766E; --color-text: #0F172A;
+            --color-text-secondary: #1E293B; --color-text-muted: #64748B; --color-text-disabled: #94A3B8; --color-placeholder: #94A3B8;
+            --color-border: #E2E8F0; --color-card-border: #E2E8F0; --color-input-border: #CBD5E1; --color-focus-border: #2563EB; --color-divider: #E2E8F0;
+            --color-nav-active: #2563EB; --color-nav-inactive: #64748B; --color-on-accent: #FFFFFF;
+            --gradient-feature: linear-gradient(135deg, #DBEAFE, #FFFFFF);
+            --color-scheme: light;
+            --color-success: #15803D; --color-success-soft: rgba(21, 128, 61, 0.09); --color-success-border: rgba(21, 128, 61, 0.22);
+            --color-warning: #A16207; --color-warning-soft: rgba(161, 98, 7, 0.1); --color-warning-border: rgba(161, 98, 7, 0.22);
+            --color-danger: #B91C1C; --color-danger-soft: rgba(185, 28, 28, 0.09); --color-danger-border: rgba(185, 28, 28, 0.2);
+            --color-info: #1D4ED8; --color-info-soft: rgba(29, 78, 216, 0.09); --color-neutral: #64748B;
+            --font-heading: Roboto, "Segoe UI", Arial, sans-serif; --font-body: Roboto, "Segoe UI", Arial, sans-serif; --font-label: Roboto, "Segoe UI", Arial, sans-serif;
+            --radius-card: 12px; --radius-btn: 12px; --radius-modal: 20px; --border-weight: 1px;
+            --shadow-card: 0 4px 6px -1px rgba(37, 99, 235, 0.1); --shadow-button: 0 4px 6px -1px rgba(37, 99, 235, 0.1); --shadow-focus: 0 0 0 3px rgba(37, 99, 235, 0.18);
+        }
+        :root[data-theme="forest"] {
+            --color-bg: #064E3B; --color-bg-secondary: #075844; --color-card: #065F46; --color-card-elevated: #0A7C5B;
+            --color-input-bg: #075844; --color-nav-bg: rgba(6, 78, 59, 0.97); --color-modal-bg: #065F46;
+            --color-accent: #10B981; --color-accent-secondary: #A3E635; --color-text: #ECFDF5;
+            --color-text-secondary: #D1FAE5; --color-text-muted: #A7F3D0; --color-text-disabled: #6EE7B7; --color-placeholder: #86CDB0;
+            --color-border: #047857; --color-card-border: #047857; --color-input-border: #047857; --color-focus-border: #34D399; --color-divider: #047857;
+            --color-nav-active: #A3E635; --color-nav-inactive: #A7F3D0; --color-on-accent: #032E23;
+            --gradient-feature: linear-gradient(135deg, #047857, #087052);
+            --color-scheme: dark;
+            --color-success: #86EFAC; --color-success-soft: rgba(134, 239, 172, 0.12); --color-success-border: rgba(134, 239, 172, 0.28);
+            --color-warning: #FDE68A; --color-warning-soft: rgba(253, 230, 138, 0.13); --color-warning-border: rgba(253, 230, 138, 0.28);
+            --color-danger: #FCA5A5; --color-danger-soft: rgba(252, 165, 165, 0.12); --color-danger-border: rgba(252, 165, 165, 0.28);
+            --color-info: #93C5FD; --color-info-soft: rgba(147, 197, 253, 0.12); --color-neutral: #A7F3D0;
+            --font-heading: Georgia, "Times New Roman", serif; --font-body: Inter, "Segoe UI", Arial, sans-serif; --font-label: Inter, "Segoe UI", Arial, sans-serif;
+            --radius-card: 24px; --radius-btn: 50px; --radius-modal: 28px; --border-weight: 1px;
+            --shadow-card: 0 10px 15px -3px rgba(4, 120, 87, 0.5); --shadow-button: 0 10px 15px -3px rgba(4, 120, 87, 0.5); --shadow-focus: 0 0 0 3px rgba(16, 185, 129, 0.25);
+        }
+        :root[data-theme="cyberpunk"] {
+            --color-bg: #09090B; --color-bg-secondary: #111113; --color-card: #18181B; --color-card-elevated: #202024;
+            --color-input-bg: #111113; --color-nav-bg: rgba(24, 24, 27, 0.97); --color-modal-bg: #18181B;
+            --color-accent: #F472B6; --color-accent-secondary: #67E8F9; --color-text: #67E8F9;
+            --color-text-secondary: #E4E4E7; --color-text-muted: #A1A1AA; --color-text-disabled: #71717A; --color-placeholder: #85858D;
+            --color-border: #F472B6; --color-card-border: #F472B6; --color-input-border: #F472B6; --color-focus-border: #67E8F9; --color-divider: #F472B6;
+            --color-nav-active: #67E8F9; --color-nav-inactive: #A1A1AA; --color-on-accent: #18181B;
+            --gradient-feature: linear-gradient(135deg, #27272A, #18181B);
+            --color-scheme: dark;
+            --color-success: #86EFAC; --color-success-soft: rgba(134, 239, 172, 0.1); --color-success-border: rgba(134, 239, 172, 0.24);
+            --color-warning: #FCD34D; --color-warning-soft: rgba(252, 211, 77, 0.11); --color-warning-border: rgba(252, 211, 77, 0.25);
+            --color-danger: #FDA4AF; --color-danger-soft: rgba(253, 164, 175, 0.11); --color-danger-border: rgba(253, 164, 175, 0.25);
+            --color-info: #67E8F9; --color-info-soft: rgba(103, 232, 249, 0.1); --color-neutral: #A1A1AA;
+            --font-heading: Rajdhani, "Segoe UI", Arial, sans-serif; --font-body: Rajdhani, "Segoe UI", Arial, sans-serif; --font-label: Rajdhani, "Segoe UI", Arial, sans-serif;
+            --radius-card: 4px; --radius-btn: 4px; --radius-modal: 4px; --border-weight: 1px;
+            --shadow-card: 0 0 10px rgba(244, 114, 182, 0.5); --shadow-button: 0 0 10px rgba(244, 114, 182, 0.5); --shadow-focus: 0 0 0 3px rgba(103, 232, 249, 0.24);
+        }
+        body { font-family: var(--font-body); font-variant-numeric: tabular-nums; background-color: var(--color-bg); color: var(--color-text); -webkit-tap-highlight-color: transparent; }
+        h1, h2, h3 { font-family: var(--font-heading); }
+        .app-shell { background-color: var(--color-bg); color: var(--color-text); }
+        .bg-brandCard:not(#bottom-nav):not(button), .dashboard-feature-card, #receipt-card {
+            border: var(--border-weight) solid var(--color-card-border);
+            border-radius: var(--radius-card);
+            box-shadow: var(--shadow-card);
+        }
+        html[data-theme] button, html[data-theme] input, html[data-theme] select { font-family: var(--font-body); color: var(--color-text); border-radius: var(--radius-btn); }
+        html[data-theme] label { font-family: var(--font-label); }
+        html[data-theme] button.bg-brandCard { border: var(--border-weight) solid var(--color-card-border); box-shadow: var(--shadow-button); }
+        html[data-theme] button[class*="bg-brandAccent"] { color: var(--color-on-accent); box-shadow: var(--shadow-button); }
+        html[data-theme] button[class~="border"] { border-width: var(--border-weight); }
+        html[data-theme] button:focus-visible, html[data-theme] input:focus-visible, html[data-theme] select:focus-visible { outline: none; border-color: var(--color-focus-border); box-shadow: var(--shadow-focus); }
+        html[data-theme] button:disabled, html[data-theme] input:disabled, html[data-theme] select:disabled { color: var(--color-text-disabled); cursor: not-allowed; }
+        html[data-theme] input, html[data-theme] select { background-color: var(--color-input-bg); border: var(--border-weight) solid var(--color-input-border); }
+        html[data-theme] input::placeholder { color: var(--color-placeholder); opacity: 1; }
+        html[data-theme] option { background-color: var(--color-input-bg); color: var(--color-text); }
+        html[data-theme] input, html[data-theme] select { color-scheme: var(--color-scheme); }
+        html[data-theme] input:focus, html[data-theme] select:focus { border-color: var(--color-focus-border); box-shadow: var(--shadow-focus); outline: none; }
+        html[data-theme] .modal-backdrop { background-color: var(--color-overlay); }
+        html[data-theme] .modal-content { background-color: var(--color-modal-bg); border-color: var(--color-card-border); border-top-width: var(--border-weight); border-radius: var(--radius-modal) var(--radius-modal) 0 0; box-shadow: var(--shadow-card); }
+        html[data-theme] #receipt-card { background-color: var(--color-card-elevated); }
+        html[data-theme] #bottom-nav { background-color: var(--color-nav-bg); border-color: var(--color-divider); border-top-width: var(--border-weight); box-shadow: var(--shadow-card); }
+        html[data-theme] .nav-btn { color: var(--color-nav-inactive); }
+        html[data-theme] .nav-btn.text-brandAccent { color: var(--color-nav-active); }
+        .text-brandTextHighlight { color: var(--color-text); }
+        .text-brandText { color: var(--color-text-muted); }
+        .text-on-accent { color: var(--color-on-accent); }
+        html[data-theme] .theme-badge-success { color: var(--color-success); background: var(--color-success-soft); border-color: var(--color-success-border); }
+        html[data-theme] .theme-badge-warning { color: var(--color-warning); background: var(--color-warning-soft); border-color: var(--color-warning-border); }
+        html[data-theme] .theme-badge-danger { color: var(--color-danger); background: var(--color-danger-soft); border-color: var(--color-danger-border); }
+        html[data-theme] .theme-badge-info { color: var(--color-info); background: var(--color-info-soft); border-color: var(--color-info-soft); }
+        html[data-theme] .theme-success { color: var(--color-success); }
+        html[data-theme] .theme-warning { color: var(--color-warning); }
+        html[data-theme] .theme-danger { color: var(--color-danger); }
+        html[data-theme] .theme-info { color: var(--color-info); }
+        html[data-theme] .theme-neutral { color: var(--color-neutral); }
+        html[data-theme] .theme-success-button { background: var(--color-success); color: var(--color-on-accent); box-shadow: var(--shadow-button); }
+        html[data-theme] .theme-success-soft { background: var(--color-success-soft); color: var(--color-success); }
+        html[data-theme] .theme-danger-button { color: var(--color-danger); border-color: var(--color-danger-border); }
+        html[data-theme] .theme-danger-button:hover, html[data-theme] .theme-danger-button:active { background: var(--color-danger-soft); }
+        html[data-theme] .theme-secondary-button { background: var(--color-bg-secondary); color: var(--color-text-secondary); border-color: var(--color-border); box-shadow: var(--shadow-button); }
+        html[data-theme] .theme-secondary-button:hover, html[data-theme] .theme-secondary-button:active { background: var(--color-card-elevated); }
+        .theme-disabled { color: var(--color-text-disabled); }
+        html[data-theme] button.bg-brandCard:hover:not(:disabled) { background-color: var(--color-card-elevated); }
+        html[data-theme] button.bg-brandCard:active:not(:disabled) { background-color: var(--color-bg-secondary); }
+        html[data-theme] button[class*="bg-brandAccent"]:hover:not(:disabled), html[data-theme] .theme-success-button:hover:not(:disabled) { filter: brightness(1.08); }
+        html[data-theme] button[class*="bg-brandAccent"]:active:not(:disabled), html[data-theme] .theme-success-button:active:not(:disabled) { filter: brightness(0.94); }
+        .dashboard-feature-card { background: var(--gradient-feature); }
+        #bottom-nav { backdrop-filter: blur(12px); }
+        @media (prefers-reduced-motion: no-preference) {
+            button, input, select { transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease; }
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        /* App View Logic */
+        .screen { display: none; flex-direction: column; height: 100%; animation: fadeIn 0.2s ease-in-out; }
+        .screen.active { display: flex; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Animated login intro */
+        #screen-login { transition: opacity 0.3s ease; }
+        #screen-login.fade-out { opacity: 0; pointer-events: none; }
+        .intro-screen {
+            justify-content: space-between;
+            padding-top: max(3rem, 10vh);
+            padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+        }
+        .intro-main { display: flex; flex: 1; width: 100%; flex-direction: column; align-items: center; justify-content: center; }
+        .intro-scene { position: relative; display: flex; align-items: center; justify-content: center; gap: 0; width: min(22rem, 100%); height: 10rem; margin-bottom: 1.5rem; animation: truckEnter 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+        .truck { position: relative; z-index: 2; color: var(--color-accent); font-size: 5.8rem; filter: drop-shadow(0 8px 12px color-mix(in srgb, var(--color-accent) 22%, transparent)); animation: bob 0.9s ease-in-out 1.1s infinite; }
+        .scrap-car { position: relative; z-index: 2; color: var(--color-text-muted); font-size: 3.6rem; filter: drop-shadow(0 5px 8px color-mix(in srgb, var(--color-accent) 20%, transparent)); animation: carEnter 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s both, bob 1s ease-in-out 1.2s infinite; }
+        .scrap-car i { display: block; }
+        .tow-arm { position: relative; z-index: 1; width: 4rem; height: 3px; flex: 0 0 4rem; margin: 0 -0.5rem; border-radius: 9999px; background: color-mix(in srgb, var(--color-accent) 65%, transparent); box-shadow: 0 0 8px color-mix(in srgb, var(--color-accent) 40%, transparent); animation: hitchReveal 0.35s ease-out 1s both; }
+        .road-line { position: absolute; right: 0.25rem; bottom: 0.65rem; left: 0.25rem; height: 3px; border-radius: 9999px; background-image: repeating-linear-gradient(90deg, var(--color-border) 0 2.5rem, transparent 2.5rem 4rem); background-size: 100px 3px; animation: roadScroll 0.8s linear infinite; }
+        .speed-lines { position: absolute; top: 2rem; left: 0; display: flex; flex-direction: column; gap: 0.4rem; }
+        .speed-lines span { width: 1.25rem; height: 2px; border-radius: 2px; background: var(--color-border); opacity: 0.65; }
+        .speed-lines span:nth-child(2) { width: 0.8rem; }
+        .dust-particles span { position: absolute; z-index: 1; bottom: 1.65rem; width: 0.35rem; height: 0.35rem; border-radius: 50%; background: var(--color-text-muted); opacity: 0; animation: dust 1.2s ease-out 1.1s infinite; }
+        .dust-particles span:nth-child(1) { left: 0.4rem; }
+        .dust-particles span:nth-child(2) { left: 1.1rem; bottom: 2rem; animation-delay: 1.35s; }
+        .dust-particles span:nth-child(3) { left: 1.8rem; animation-delay: 1.6s; }
+        .intro-tagline { color: var(--color-accent); }
+        .intro-footer { width: 100%; }
+        .intro-progress { height: 3px; margin-bottom: 1rem; overflow: hidden; border-radius: 9999px; background: var(--color-card); }
+        .intro-progress-bar { width: 0; height: 100%; border-radius: inherit; background: var(--color-accent); animation: introProgress 1.5s linear forwards; }
+        .intro-loading { min-height: 1.25rem; margin-bottom: 1rem; color: var(--color-text-muted); font-size: 0.75rem; text-align: center; }
+        .intro-enter-button { opacity: 0.72; }
+        .intro-enter-button:disabled { cursor: wait; }
+        .intro-footer.is-ready .intro-enter-button { opacity: 1; animation: pulseButton 1.8s ease-in-out infinite; }
+
+        @keyframes truckEnter {
+            0% { transform: translateX(-200%) rotate(-2deg); opacity: 0; }
+            70% { transform: translateX(5%) rotate(0deg); opacity: 1; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes carEnter {
+            0% { transform: translateX(-250%) rotate(2deg); opacity: 0; }
+            70% { transform: translateX(5%) rotate(0deg); opacity: 1; }
+            100% { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+        @keyframes roadScroll { 0% { background-position: 0 0; } 100% { background-position: -100px 0; } }
+        @keyframes dust { 0% { transform: scale(1); opacity: 0.6; } 100% { transform: scale(2.5) translateX(-30px); opacity: 0; } }
+        @keyframes hitchReveal { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes pulseButton {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-accent) 50%, transparent); }
+            50% { transform: scale(1.05); box-shadow: 0 0 0 15px color-mix(in srgb, var(--color-accent) 0%, transparent); }
+        }
+        @keyframes introProgress { to { width: 100%; } }
+        @media (prefers-reduced-motion: reduce) {
+            .intro-scene, .truck, .scrap-car, .tow-arm, .road-line, .dust-particles span, .speed-lines, .intro-footer.is-ready .intro-enter-button {
+                animation: none;
+            }
+            .intro-scene, .truck, .scrap-car, .tow-arm { opacity: 1; }
+        }
+
+        /* Bottom Sheet Modal */
+        .modal-backdrop { transition: opacity 0.3s ease; }
+        .modal-content { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .receipt-card { transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+    </style>
+</head>
+<body class="flex justify-center h-[100dvh] w-full overflow-hidden">
+
+    <!-- Main App Container -->
+    <div class="app-shell w-full max-w-md bg-brandDark relative flex flex-col h-full shadow-2xl overflow-hidden">
+        
+        <!-- ================= LOGIN SCREEN ================= -->
+        <div id="screen-login" class="screen active intro-screen px-8 items-center h-full">
+            <div class="intro-main">
+                <div class="intro-scene" aria-hidden="true">
+                    <div class="speed-lines"><span></span><span></span></div>
+                    <div class="scrap-car"><i class="fa-solid fa-car-burst"></i></div>
+                    <span class="tow-arm"></span>
+                    <div class="truck"><i class="fa-solid fa-truck-pickup"></i></div>
+                    <div class="dust-particles"><span></span><span></span><span></span></div>
+                    <div class="road-line"></div>
+                </div>
+                <h1 class="text-3xl font-bold mb-2 text-center">GOLA Auto Parts</h1>
+                <p class="intro-tagline text-center text-sm">Vehicle Scrapping · Towing · Spare Parts</p>
+            </div>
+            <div id="intro-footer" class="intro-footer">
+                <div class="intro-progress" role="progressbar" aria-label="Preparing the app" aria-valuemin="0" aria-valuemax="100">
+                    <div class="intro-progress-bar"></div>
+                </div>
+                <p id="intro-loading" class="intro-loading" aria-live="polite">Getting things ready...</p>
+                <button id="intro-enter-button" onclick="login()" disabled class="intro-enter-button w-full bg-brandAccent text-on-accent font-bold py-4 rounded-2xl flex items-center justify-center gap-3 active:scale-95 transition-transform shadow-lg shadow-brandAccent/20">
+                    <i class="fa-solid fa-arrow-right text-xl" aria-hidden="true"></i> <span>Loading...</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= DASHBOARD SCREEN ================= -->
+        <div id="screen-dashboard" class="screen">
+            <!-- Fixed Header -->
+            <div class="flex justify-between items-center p-6 pb-2 shrink-0">
+                <div>
+                    <h2 class="text-xl font-bold">Overview</h2>
+                    <p class="text-xs text-brandText">Welcome back, Admin</p>
+                </div>
+                <div class="w-10 h-10 bg-brandCard rounded-full flex items-center justify-center border border-brandBorder shadow-sm">
+                    <i class="fa-regular fa-bell text-brandAccent"></i>
+                </div>
+            </div>
+
+            <!-- Scrollable Content -->
+            <div class="flex-1 overflow-y-auto hide-scrollbar px-6 pb-24">
+                <!-- Top Cards -->
+                <div class="space-y-4 mt-4 mb-8">
+                    <div class="dashboard-feature-card p-6 rounded-3xl border border-brandCardBorder shadow-lg relative overflow-hidden">
+                        <div class="absolute -right-4 -top-4 opacity-10"><i class="fa-solid fa-warehouse text-8xl"></i></div>
+                        <p class="text-brandText text-sm mb-1 relative z-10">Total Inventory Value</p>
+                        <h3 class="text-4xl font-bold relative z-10" id="dash-total-value">₹0</h3>
+                    </div>
+                    <div class="flex gap-4">
+                        <div class="bg-brandCard p-5 rounded-3xl flex-1 border border-brandCardBorder shadow-sm">
+                            <div class="w-8 h-8 theme-success-soft rounded-full flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-arrow-trend-up theme-success text-sm"></i>
+                            </div>
+                            <p class="text-brandText text-xs mb-1">Today's Sales</p>
+                            <h3 class="text-xl font-bold theme-success" id="dash-today-sales">₹0</h3>
+                        </div>
+                        <div class="bg-brandCard p-5 rounded-3xl flex-1 border border-brandCardBorder shadow-sm">
+                            <div class="w-8 h-8 bg-brandAccent/20 rounded-full flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-box text-brandAccent text-sm"></i>
+                            </div>
+                            <p class="text-brandText text-xs mb-1">Items In Stock</p>
+                            <h3 class="text-xl font-bold text-brandAccent" id="dash-total-items">0</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <h3 class="font-bold text-lg mb-4">Quick Actions</h3>
+                <div class="grid grid-cols-2 gap-4 mb-8">
+                    <button onclick="showScreen('screen-add-item')" class="bg-brandCard p-4 rounded-2xl border border-brandCardBorder flex flex-col items-center justify-center gap-3 transition h-28 shadow-sm">
+                        <div class="w-10 h-10 bg-brandAccent rounded-full flex items-center justify-center text-on-accent shadow-lg shadow-brandAccent/30">
+                            <i class="fa-solid fa-plus text-lg"></i>
+                        </div>
+                        <span class="text-sm font-semibold">Add Item</span>
+                    </button>
+                    <button onclick="showScreen('screen-inventory')" class="bg-brandCard p-4 rounded-2xl border border-brandCardBorder flex flex-col items-center justify-center gap-3 transition h-28 shadow-sm">
+                        <div class="w-10 h-10 bg-brandAccent rounded-full flex items-center justify-center text-brandTextHighlight shadow-lg shadow-brandAccent/30">
+                            <i class="fa-solid fa-magnifying-glass text-lg"></i>
+                        </div>
+                        <span class="text-sm font-semibold">Find Item</span>
+                    </button>
+                    <button onclick="showScreen('screen-reports')" class="bg-brandCard p-4 rounded-2xl border border-brandCardBorder flex flex-col items-center justify-center gap-3 transition h-28 shadow-sm">
+                        <div class="w-10 h-10 theme-success-button rounded-full flex items-center justify-center text-on-accent shadow-lg">
+                            <i class="fa-solid fa-chart-pie text-lg"></i>
+                        </div>
+                        <span class="text-sm font-semibold">Reports</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= INVENTORY SCREEN ================= -->
+        <div id="screen-inventory" class="screen">
+            <!-- Fixed Header & Search -->
+            <div class="p-6 pb-2 shrink-0 bg-brandDark z-10">
+                <div class="flex justify-between items-center mb-4">
+                    <h2 class="text-xl font-bold">Inventory</h2>
+                    <button onclick="showScreen('screen-add-item')" class="w-8 h-8 bg-brandAccent text-on-accent rounded-full flex items-center justify-center shadow-md active:scale-90 transition">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                </div>
+                <div class="relative mb-4">
+                    <i class="fa-solid fa-search absolute left-4 top-3.5 text-brandText"></i>
+                    <input type="text" id="search-input" oninput="renderInventory()" placeholder="Search parts, models..." class="w-full bg-brandInput text-brandTextHighlight pl-11 pr-4 py-3 rounded-2xl border border-brandInputBorder focus:outline-none focus:border-brandAccent text-sm transition-colors">
+                </div>
+            </div>
+
+            <!-- Scrollable List -->
+            <div class="flex-1 overflow-y-auto hide-scrollbar px-6 pb-24" id="inventory-list-container">
+                <div class="space-y-4" id="inventory-list">
+                    <!-- Rendered by JS -->
+                </div>
+                <div id="empty-inventory" class="hidden text-center text-brandText mt-10">
+                    <i class="fa-solid fa-box-open text-4xl mb-3 opacity-50"></i>
+                    <p>No items found.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SALES SCREEN ================= -->
+        <div id="screen-sales" class="screen">
+            <div class="p-6 pb-2 shrink-0">
+                <h2 class="text-xl font-bold mb-1">Sales History</h2>
+                <p class="text-xs text-brandText">Receipts for completed transactions</p>
+                <div class="mt-4 flex justify-between items-center bg-brandCard border border-brandCardBorder rounded-2xl p-4">
+                    <div>
+                        <p class="text-xs text-brandText">Total outstanding</p>
+                        <p id="sales-due-total" class="text-xl font-bold theme-warning">₹0</p>
+                    </div>
+                    <i class="fa-solid fa-hourglass-half text-brandAccent text-xl"></i>
+                </div>
+            </div>
+            <div id="sales-list" class="flex-1 overflow-y-auto hide-scrollbar px-6 pb-24 space-y-4">
+                <!-- Rendered by JS -->
+            </div>
+        </div>
+
+        <!-- ================= SUPPLIERS SCREEN ================= -->
+        <div id="screen-suppliers" class="screen">
+            <div class="p-6 pb-2 shrink-0">
+                <h2 class="text-xl font-bold mb-1">Suppliers</h2>
+                <p class="text-xs text-brandText">Sources linked to your inventory</p>
+            </div>
+            <div id="suppliers-list" class="flex-1 overflow-y-auto hide-scrollbar px-6 pb-24 space-y-4">
+                <!-- Rendered by JS -->
+            </div>
+        </div>
+
+        <!-- ================= ADD ITEM SCREEN ================= -->
+        <div id="screen-add-item" class="screen bg-brandDark">
+            <!-- Header -->
+            <div class="flex items-center gap-4 p-6 pb-4 shrink-0 border-b border-brandDivider">
+                <button onclick="showScreen('screen-inventory')" class="w-10 h-10 bg-brandCard rounded-full flex items-center justify-center border border-brandCardBorder active:scale-90 transition">
+                    <i class="fa-solid fa-arrow-left"></i>
+                </button>
+                <h2 class="text-xl font-bold">Add New Item</h2>
+            </div>
+
+            <!-- Scrollable Form -->
+            <div class="flex-1 overflow-y-auto hide-scrollbar p-6 pb-24">
+                <form onsubmit="handleAddItem(event)">
+                    <!-- Photo Upload -->
+                    <div class="w-full h-32 border-2 border-dashed border-brandBorder rounded-3xl flex flex-col items-center justify-center mb-6 text-brandText bg-brandBackgroundSecondary active:bg-brandCard transition">
+                        <i class="fa-solid fa-camera text-2xl mb-2 text-brandAccent"></i>
+                        <span class="text-xs">Tap to take photo</span>
+                    </div>
+
+                    <div class="space-y-5 mb-8">
+                        <div>
+                            <label class="text-xs text-brandText mb-2 block font-medium">Item Name *</label>
+                            <input type="text" id="add-name" required placeholder="e.g. Tata 407 Engine" class="w-full bg-brandInput p-4 rounded-2xl border border-brandInputBorder focus:outline-none focus:border-brandAccent text-sm">
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-1">
+                                <label class="text-xs text-brandText mb-2 block font-medium">Category</label>
+                                <select id="add-cat" class="w-full bg-brandInput p-4 rounded-2xl border border-brandInputBorder focus:outline-none focus:border-brandAccent text-sm text-brandTextHighlight appearance-none">
+                                    <option>Engine</option>
+                                    <option>Body Part</option>
+                                    <option>Tyre</option>
+                                    <option>Scrap Metal</option>
+                                </select>
+                            </div>
+                            <div class="flex-1">
+                                <label class="text-xs text-brandText mb-2 block font-medium">Vehicle Model</label>
+                                <input type="text" id="add-model" placeholder="e.g. 407" class="w-full bg-brandInput p-4 rounded-2xl border border-brandInputBorder focus:outline-none focus:border-brandAccent text-sm">
+                            </div>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="flex-1">
+                                <label class="text-xs text-brandText mb-2 block font-medium">Buy Price (₹) *</label>
+                                <input type="number" id="add-buy" required placeholder="0" class="w-full bg-brandInput p-4 rounded-2xl border border-brandInputBorder focus:outline-none focus:border-brandAccent text-sm">
+                            </div>
+                            <div class="flex-1">
+                                <label class="text-xs text-brandText mb-2 block font-medium">Sell Price (₹) *</label>
+                                <input type="number" id="add-sell" required placeholder="0" class="w-full bg-brandInput p-4 rounded-2xl border border-brandInputBorder focus:outline-none focus:border-brandAccent text-sm">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="text-xs text-brandText mb-2 block font-medium">Seller/Source (Optional)</label>
+                            <input type="text" id="add-seller" placeholder="Who did you buy this from?" class="w-full bg-brandInput p-4 rounded-2xl border border-brandInputBorder focus:outline-none focus:border-brandAccent text-sm">
+                        </div>
+                        <div>
+                            <label class="text-xs text-brandText mb-2 block font-medium">Supplier Phone (Optional)</label>
+                            <input type="tel" id="add-seller-phone" placeholder="e.g. 9876543210" class="w-full bg-brandInput p-4 rounded-2xl border border-brandInputBorder focus:outline-none focus:border-brandAccent text-sm">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-brandAccent text-on-accent font-bold py-4 rounded-2xl shadow-lg shadow-brandAccent/20 active:scale-95 transition-transform flex justify-center items-center gap-2">
+                        <i class="fa-solid fa-save"></i> Save to Inventory
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ================= REPORTS SCREEN ================= -->
+        <div id="screen-reports" class="screen">
+            <div class="p-6 pb-2 shrink-0">
+                <h2 class="text-xl font-bold mb-6">Reports</h2>
+            </div>
+            <div class="flex-1 overflow-y-auto hide-scrollbar px-6 pb-24">
+                <section class="bg-brandCard p-5 rounded-3xl border border-brandCardBorder mb-6">
+                    <div class="flex justify-between items-start gap-3 mb-4">
+                        <div>
+                            <h3 class="font-bold">Sales Profit & Loss</h3>
+                            <p class="text-xs text-brandText mt-1">Filter completed sales by date</p>
+                        </div>
+                        <button onclick="resetAnalyticsFilters()" class="text-xs text-brandAccent font-semibold">Clear dates</button>
+                    </div>
+                    <div class="grid grid-cols-2 gap-3 mb-5">
+                        <label class="text-xs text-brandText">From
+                            <input id="analytics-from" type="date" onchange="renderAnalytics()" class="mt-1 w-full bg-brandInput p-3 rounded-xl border border-brandInputBorder text-brandTextHighlight text-xs">
+                        </label>
+                        <label class="text-xs text-brandText">To
+                            <input id="analytics-to" type="date" onchange="renderAnalytics()" class="mt-1 w-full bg-brandInput p-3 rounded-xl border border-brandInputBorder text-brandTextHighlight text-xs">
+                        </label>
+                    </div>
+                    <div class="space-y-3 text-sm">
+                        <div class="flex justify-between"><span class="text-brandText">Sales revenue</span><span id="analytics-revenue" class="font-semibold">₹0</span></div>
+                        <div class="flex justify-between"><span class="text-brandText">Cost of goods sold</span><span id="analytics-cost" class="font-semibold">₹0</span></div>
+                        <div class="flex justify-between border-t border-brandDivider pt-3"><span class="font-semibold">Net profit / loss</span><span id="analytics-profit" class="font-bold theme-success">₹0</span></div>
+                        <div class="flex justify-between"><span class="text-brandText">Payments received</span><span id="analytics-paid" class="font-semibold">₹0</span></div>
+                        <div class="flex justify-between"><span class="text-brandText">Outstanding dues</span><span id="analytics-due" class="font-semibold theme-warning">₹0</span></div>
+                    </div>
+                </section>
+                <section class="bg-brandCard p-5 rounded-3xl border border-brandCardBorder mb-6">
+                    <h3 class="font-bold mb-1">Top-selling items</h3>
+                    <p class="text-xs text-brandText mb-4">Ranked by completed sale count in the selected date range</p>
+                    <div id="top-selling-list" class="space-y-3"></div>
+                </section>
+
+                <!-- Summary -->
+                <div class="bg-brandCard p-6 rounded-3xl border border-brandCardBorder mb-6 relative overflow-hidden">
+                    <div class="absolute -right-4 -bottom-4 opacity-5"><i class="fa-solid fa-chart-line text-8xl"></i></div>
+                    <h3 class="text-brandText text-sm mb-1 relative z-10">Estimated Total Profit</h3>
+                    <h2 class="text-4xl font-bold theme-success mb-6 relative z-10" id="report-total-profit">₹0</h2>
+                    <div class="flex justify-between text-sm relative z-10">
+                        <div>
+                            <p class="text-brandText mb-1">Total Investment</p>
+                            <p class="font-bold text-lg" id="report-total-buy">₹0</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-brandText mb-1">Expected Revenue</p>
+                            <p class="font-bold text-lg" id="report-total-sell">₹0</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 class="font-bold mb-4">Inventory Breakdown</h3>
+                <div class="space-y-4 bg-brandCard p-5 rounded-3xl border border-brandCardBorder">
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="font-medium">Engines</span>
+                            <span class="text-brandText" id="cat-engine-count">0 items</span>
+                        </div>
+                        <div class="w-full bg-brandBackgroundSecondary rounded-full h-2">
+                            <div class="bg-brandInfo h-2 rounded-full transition-all duration-1000" id="bar-engine" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="font-medium">Body Parts</span>
+                            <span class="text-brandText" id="cat-body-count">0 items</span>
+                        </div>
+                        <div class="w-full bg-brandBackgroundSecondary rounded-full h-2">
+                            <div class="bg-brandAccent h-2 rounded-full transition-all duration-1000" id="bar-body" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex justify-between text-sm mb-2">
+                            <span class="font-medium">Tyres</span>
+                            <span class="text-brandText" id="cat-tyre-count">0 items</span>
+                        </div>
+                        <div class="w-full bg-brandBackgroundSecondary rounded-full h-2">
+                            <div class="bg-brandSuccess h-2 rounded-full transition-all duration-1000" id="bar-tyre" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= SETTINGS SCREEN ================= -->
+        <div id="screen-settings" class="screen">
+            <div class="p-6 pb-2 shrink-0">
+                <h2 class="text-xl font-bold mb-6">Settings</h2>
+            </div>
+            <div class="flex-1 overflow-y-auto hide-scrollbar px-6 pb-24">
+                <div class="bg-brandCard rounded-3xl border border-brandCardBorder p-5 mb-6 flex items-center gap-4">
+                    <div class="w-16 h-16 bg-brandAccent/20 rounded-full flex items-center justify-center text-brandAccent text-2xl border border-brandAccent/30">
+                        <i class="fa-solid fa-user-tie"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-lg">Admin User</h3>
+                        <p class="text-xs text-brandText">GOLA Auto Parts Owner</p>
+                    </div>
+                </div>
+
+                <div class="bg-brandCard p-5 rounded-2xl border border-brandCardBorder mb-6">
+                    <label for="theme-select" class="text-sm font-semibold block mb-3">App Theme</label>
+                    <select id="theme-select" onchange="setTheme(this.value)" class="theme-select w-full bg-brandInput p-3 rounded-xl border border-brandInputBorder focus:outline-none focus:border-brandAccent text-sm">
+                        <option value="midnight">Midnight</option>
+                        <option value="industrial">Industrial</option>
+                        <option value="light">Light</option>
+                        <option value="forest">Forest</option>
+                        <option value="cyberpunk">Cyberpunk</option>
+                    </select>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="bg-brandCard p-5 rounded-2xl border border-brandCardBorder">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="fa-solid fa-print text-brandAccent w-5 text-center"></i>
+                            <div>
+                                <span class="text-sm font-medium block">Bluetooth Thermal Printer</span>
+                                <span id="printer-status" class="text-xs text-brandText">Not connected</span>
+                            </div>
+                        </div>
+                        <button id="printer-connect-button" onclick="togglePrinterConnection()" class="theme-secondary-button w-full bg-brandBackgroundSecondary border border-brandBorder text-sm font-semibold py-3 rounded-xl transition">
+                            Find Bluetooth Printer
+                        </button>
+                    </div>
+                    <div class="bg-brandCard p-5 rounded-2xl border border-brandCardBorder">
+                        <div class="flex items-center gap-3 mb-4">
+                            <i class="fa-brands fa-whatsapp theme-success w-5 text-center"></i>
+                            <div>
+                                <span class="text-sm font-medium block">WhatsApp Alerts</span>
+                                <span id="whatsapp-alert-status" class="text-xs theme-success">Enabled (demo)</span>
+                            </div>
+                        </div>
+                        <button id="whatsapp-toggle" onclick="toggleWhatsAppAlerts()" class="theme-secondary-button w-full bg-brandBackgroundSecondary border border-brandBorder text-sm font-semibold py-3 rounded-xl mb-4">
+                            Turn off alerts
+                        </button>
+                        <div class="rounded-xl bg-brandBackgroundSecondary p-3">
+                            <p class="text-[10px] uppercase tracking-wide text-brandText mb-1">Incoming alert preview</p>
+                            <p id="whatsapp-alert-preview" class="text-xs text-brandTextHighlight" aria-live="polite">No new alerts. Try a test alert.</p>
+                            <button onclick="simulateWhatsAppAlert()" class="mt-3 text-xs font-semibold theme-success">Receive test alert</button>
+                        </div>
+                    </div>
+                    <div class="bg-brandCard p-5 rounded-2xl border border-brandCardBorder flex justify-between items-center">
+                        <div class="flex items-center gap-3">
+                            <i class="fa-solid fa-fingerprint theme-info w-5 text-center"></i>
+                            <span class="text-sm font-medium">Fingerprint Login</span>
+                        </div>
+                        <span class="text-[10px] font-bold text-brandAccent bg-brandAccent/10 px-2.5 py-1 rounded-full border border-brandAccent/20">Active</span>
+                    </div>
+                </div>
+                
+                <button onclick="resetData()" class="theme-danger-button w-full mt-8 text-sm border p-4 rounded-2xl transition-colors">
+                    Reset Demo Data
+                </button>
+            </div>
+        </div>
+
+        <!-- ================= SELL ITEM MODAL (Bottom Sheet) ================= -->
+        <div id="sell-modal" class="fixed inset-0 z-50 hidden opacity-0 modal-backdrop flex items-end justify-center">
+            <div class="bg-brandModal w-full max-w-md rounded-t-3xl p-6 border-t border-brandCardBorder modal-content translate-y-full">
+                <div class="w-12 h-1.5 bg-brandNeutral rounded-full mx-auto mb-5"></div>
+                
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <h3 class="font-bold text-xl text-brandTextHighlight">Sell Item</h3>
+                        <p id="sell-item-name" class="text-brandAccent font-medium mt-1">Tata 407 Engine</p>
+                    </div>
+                    <button onclick="closeSellModal()" class="w-8 h-8 bg-brandBackgroundSecondary rounded-full flex items-center justify-center text-brandText border border-brandBorder">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <form onsubmit="confirmSale(event)">
+                    <input type="hidden" id="sell-item-id">
+                    <div class="space-y-4 mb-6">
+                        <div>
+                            <label class="text-xs text-brandText mb-1 block">Buyer Name *</label>
+                            <input type="text" id="sell-buyer-name" required placeholder="Customer name" class="w-full bg-brandInput p-3.5 rounded-xl border border-brandInputBorder focus:outline-none focus:border-brandAccent text-sm">
+                        </div>
+                        <div>
+                            <label class="text-xs text-brandText mb-1 block">Buyer Phone (Optional)</label>
+                            <input type="tel" id="sell-buyer-phone" placeholder="Customer phone number" class="w-full bg-brandInput p-3.5 rounded-xl border border-brandInputBorder focus:outline-none focus:border-brandAccent text-sm">
+                        </div>
+                        <div>
+                            <label class="text-xs text-brandText mb-1 block">Final Sale Price (₹) *</label>
+                            <input type="number" id="sell-price" required min="1" step="1" placeholder="Enter final amount" oninput="setPaidAmountFromStatus()" class="w-full bg-brandInput p-3.5 rounded-xl border border-brandInputBorder focus:outline-none focus:border-brandAccent text-sm">
+                        </div>
+                        <div>
+                            <label class="text-xs text-brandText mb-1 block">Payment Status</label>
+                            <select id="sell-payment" onchange="setPaidAmountFromStatus()" class="w-full bg-brandInput p-3.5 rounded-xl border border-brandInputBorder focus:outline-none focus:border-brandAccent text-sm text-brandTextHighlight appearance-none">
+                                <option value="Paid">Fully Paid</option>
+                                <option value="Partial">Partially Paid</option>
+                                <option value="Unpaid">Unpaid</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="text-xs text-brandText mb-1 block">Amount Received (₹) *</label>
+                            <input type="number" id="sell-paid-amount" required min="0" step="1" oninput="syncSalePaymentStatus()" class="w-full bg-brandInput p-3.5 rounded-xl border border-brandInputBorder focus:outline-none focus:border-brandAccent text-sm">
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-brandAccent text-on-accent font-bold py-4 rounded-2xl shadow-lg active:scale-95 transition-transform flex justify-center items-center gap-2">
+                        <i class="fa-solid fa-check"></i> Confirm Sale & Print Bill
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ================= DIGITAL RECEIPT MODAL ================= -->
+        <div id="receipt-modal" class="fixed inset-0 z-50 hidden opacity-0 modal-backdrop flex items-center justify-center p-5">
+            <div id="receipt-card" class="receipt-card w-full max-w-sm bg-brandCard text-brandTextHighlight rounded-2xl p-6 shadow-2xl scale-95">
+                <div class="text-center border-b border-dashed border-brandBorder pb-4">
+                    <div class="mx-auto mb-2 w-10 h-10 rounded-full bg-brandAccent/20 text-brandAccent flex items-center justify-center">
+                        <i class="fa-solid fa-receipt"></i>
+                    </div>
+                    <h2 class="text-lg font-extrabold tracking-wide">GOLA AUTO PARTS</h2>
+                    <p class="text-xs text-brandText">Sales Receipt</p>
+                </div>
+                <div class="py-4 space-y-2 text-sm">
+                    <div class="flex justify-between gap-3"><span class="text-brandText">Receipt</span><span id="receipt-id" class="font-semibold text-right"></span></div>
+                    <div class="flex justify-between gap-3"><span class="text-brandText">Date</span><span id="receipt-date" class="text-right"></span></div>
+                    <div class="border-t border-brandBorder my-3"></div>
+                    <p class="text-xs uppercase tracking-wide text-brandText">Customer</p>
+                    <p id="receipt-buyer" class="font-semibold"></p>
+                    <p id="receipt-phone" class="text-xs text-brandText"></p>
+                    <div class="border-t border-brandBorder my-3"></div>
+                    <div class="flex justify-between gap-3"><span id="receipt-item" class="font-medium"></span><span id="receipt-price" class="font-bold text-right"></span></div>
+                    <div class="flex justify-between gap-3"><span class="text-brandText">Paid</span><span id="receipt-paid" class="font-medium"></span></div>
+                    <div class="flex justify-between gap-3"><span class="text-brandText">Balance due</span><span id="receipt-due" class="font-semibold theme-danger"></span></div>
+                    <div class="flex justify-between gap-3 pt-2"><span class="text-brandText">Payment</span><span id="receipt-payment" class="font-semibold"></span></div>
+                </div>
+                <p id="receipt-feedback" class="hidden text-center text-xs theme-success-soft p-2 rounded-lg mb-3" aria-live="polite"></p>
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="closeReceipt()" class="bg-brandDark text-brandTextHighlight font-semibold py-3 rounded-xl text-xs">Close</button>
+                    <button id="receipt-share-button" onclick="shareReceipt()" class="theme-success-soft font-semibold py-3 rounded-xl text-xs">
+                        <i class="fa-brands fa-whatsapp mr-1"></i> Share
+                    </button>
+                    <button id="receipt-print-button" onclick="printReceipt()" class="bg-brandAccent text-on-accent font-bold py-3 rounded-xl text-xs">
+                        <i class="fa-solid fa-print mr-1"></i> Print
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- ================= RECORD PAYMENT MODAL ================= -->
+        <div id="payment-modal" class="fixed inset-0 z-50 hidden opacity-0 modal-backdrop flex items-end justify-center">
+            <div class="bg-brandModal w-full max-w-md rounded-t-3xl p-6 border-t border-brandCardBorder modal-content translate-y-full">
+                <div class="w-12 h-1.5 bg-brandNeutral rounded-full mx-auto mb-5"></div>
+                <div class="flex justify-between items-start mb-5">
+                    <div>
+                        <h3 class="font-bold text-xl">Record Payment</h3>
+                        <p id="payment-buyer-name" class="text-xs text-brandText mt-1"></p>
+                    </div>
+                    <button onclick="closePaymentModal()" class="w-8 h-8 bg-brandBackgroundSecondary rounded-full flex items-center justify-center text-brandText border border-brandBorder" aria-label="Close payment form">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+                <form onsubmit="recordPayment(event)">
+                    <input type="hidden" id="payment-sale-id">
+                    <p class="text-sm text-brandText mb-3">Remaining due: <span id="payment-balance" class="font-bold theme-warning"></span></p>
+                    <label class="text-xs text-brandText mb-2 block">Amount received (₹)</label>
+                    <input type="number" id="payment-amount" required min="1" step="1" oninput="this.setCustomValidity('')" class="w-full bg-brandInput p-4 rounded-xl border border-brandInputBorder focus:outline-none focus:border-brandAccent text-sm mb-5">
+                    <button type="submit" class="w-full bg-brandAccent text-on-accent font-bold py-4 rounded-2xl">Save Payment</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ================= BOTTOM NAVIGATION ================= -->
+        <div id="bottom-nav" class="absolute bottom-0 w-full bg-brandNav backdrop-blur-md border-t border-brandDivider flex justify-around py-3 px-2 z-40 hidden pb-safe">
+            <button onclick="showScreen('screen-dashboard')" class="flex flex-col items-center text-brandAccent nav-btn w-16 active:scale-90 transition-transform">
+                <i class="fa-solid fa-house text-xl mb-1"></i>
+                <span class="text-[10px] font-medium">Home</span>
+            </button>
+            <button onclick="showScreen('screen-inventory')" class="flex flex-col items-center text-brandText nav-btn w-16 active:scale-90 transition-transform">
+                <i class="fa-solid fa-box text-xl mb-1"></i>
+                <span class="text-[10px] font-medium">Inventory</span>
+            </button>
+            <button onclick="showScreen('screen-sales')" class="flex flex-col items-center text-brandText nav-btn w-16 active:scale-90 transition-transform">
+                <i class="fa-solid fa-receipt text-xl mb-1"></i>
+                <span class="text-[10px] font-medium">Sales</span>
+            </button>
+            <button onclick="showScreen('screen-suppliers')" class="flex flex-col items-center text-brandText nav-btn w-16 active:scale-90 transition-transform">
+                <i class="fa-solid fa-address-book text-xl mb-1"></i>
+                <span class="text-[10px] font-medium">Suppliers</span>
+            </button>
+            <button onclick="showScreen('screen-settings')" class="flex flex-col items-center text-brandText nav-btn w-16 active:scale-90 transition-transform">
+                <i class="fa-solid fa-gear text-xl mb-1"></i>
+                <span class="text-[10px] font-medium">Settings</span>
+            </button>
+        </div>
+
+    </div>
+
+    <!-- JavaScript Logic -->
+    <script>
+        // --- STATE & STORAGE ---
+        const defaultInventory = [
+            { id: 1, name: 'Tata 407 Engine', model: 'Truck', cat: 'Engine', buy: 15000, sell: 22000, status: 'In Stock', icon: 'fa-gear', color: 'theme-info', seller: 'Ashok Kumar', sellerPhone: '9876543210' },
+            { id: 2, name: 'Truck Bonnet', model: 'Heavy', cat: 'Body Part', buy: 5000, sell: 8500, status: 'In Stock', icon: 'fa-truck-front', color: 'text-brandAccent', seller: 'Ramesh Patel', sellerPhone: '9823456781' },
+            { id: 3, name: 'CEAT Tyres (x4)', model: '18 Wheeler', cat: 'Tyre', buy: 8000, sell: 12000, status: 'In Stock', icon: 'fa-circle-notch', color: 'theme-neutral', seller: 'Suresh Yadav', sellerPhone: '9765432108' },
+            { id: 4, name: 'Mahindra Radiator', model: 'Bolero', cat: 'Body Part', buy: 3500, sell: 6000, status: 'Sold', icon: 'fa-fan', color: 'theme-success', seller: 'Vikram Singh', sellerPhone: '9890123456' },
+            { id: 5, name: 'Scrap Iron Shell', model: 'Mixed', cat: 'Scrap Metal', buy: 2000, sell: 4500, status: 'In Stock', icon: 'fa-cubes', color: 'theme-danger', seller: 'Mohammed Iqbal', sellerPhone: '9812345670' },
+        ];
+
+        const defaultSales = [
+            { id: 101, itemId: 1, itemName: 'Tata 407 Engine', buyerName: 'Rahul Sharma', buyerPhone: '9876543210', price: 22000, paidAmount: 22000, cost: 15000, paymentStatus: 'Paid', date: new Date().toISOString() },
+            { id: 102, itemId: 2, itemName: 'Truck Bonnet', buyerName: 'Mohammed Ali', buyerPhone: '9812345678', price: 8500, paidAmount: 4000, cost: 5000, paymentStatus: 'Partial', date: new Date().toISOString() },
+            { id: 103, itemId: 3, itemName: 'CEAT Tyres (x4)', buyerName: 'Priya Verma', buyerPhone: '9876501234', price: 12000, paidAmount: 0, cost: 8000, paymentStatus: 'Unpaid', date: new Date().toISOString() }
+        ];
+
+        // Load from local storage or use default
+        let inventory = JSON.parse(localStorage.getItem('gola_inventory')) || defaultInventory;
+        inventory = inventory.map(item => {
+            const seededItem = defaultInventory.find(defaultItem => defaultItem.id === item.id);
+            if (!seededItem) return item;
+            return {
+                ...item,
+                seller: item.seller || seededItem.seller,
+                sellerPhone: item.sellerPhone || seededItem.sellerPhone
+            };
+        });
+        const savedSales = localStorage.getItem('gola_sales');
+        let sales = savedSales === null ? [...defaultSales] : JSON.parse(savedSales);
+        const containsOnlySeedSales = sales.length > 0 && sales.every(sale => defaultSales.some(defaultSale => Number(defaultSale.id) === Number(sale.id)));
+        if (containsOnlySeedSales) {
+            defaultSales.forEach(defaultSale => {
+                if (!sales.some(sale => Number(sale.id) === Number(defaultSale.id))) {
+                    sales.push({ ...defaultSale });
+                }
+            });
+        }
+        sales = sales.map(sale => {
+            const defaultSale = defaultSales.find(item => Number(item.id) === Number(sale.id));
+            const linkedItem = inventory.find(item => item.id === sale.itemId) || inventory.find(item => item.name === sale.itemName);
+            const price = Number(sale.price) || 0;
+            const paidAmount = sale.paidAmount !== undefined
+                ? Number(sale.paidAmount)
+                : defaultSale
+                    ? defaultSale.paidAmount
+                    : sale.paymentStatus === 'Paid'
+                        ? price
+                        : sale.paymentStatus === 'Unpaid'
+                            ? 0
+                            : Math.round(price / 2);
+            const safePaidAmount = Math.max(0, Math.min(price, Number.isFinite(paidAmount) ? paidAmount : 0));
+            return {
+                ...sale,
+                itemId: sale.itemId || (defaultSale && defaultSale.itemId),
+                paidAmount: safePaidAmount,
+                cost: sale.cost !== undefined ? Number(sale.cost) : defaultSale ? defaultSale.cost : linkedItem ? Number(linkedItem.buy) : 0,
+                paymentStatus: safePaidAmount >= price ? 'Paid' : safePaidAmount === 0 ? 'Unpaid' : 'Partial'
+            };
+        });
+        localStorage.setItem('gola_sales', JSON.stringify(sales));
+        let printerConnected = localStorage.getItem('gola_printer_connected') === 'true';
+        let whatsappAlertsEnabled = localStorage.getItem('gola_whatsapp_alerts') !== 'false';
+
+        function setTheme(themeName) {
+            if (!themeNames.includes(themeName)) {
+                console.warn('Ignoring unsupported theme:', themeName);
+                return false;
+            }
+            document.documentElement.dataset.theme = themeName;
+            localStorage.setItem('gola_theme', themeName);
+            const themeSelect = document.getElementById('theme-select');
+            if (themeSelect) themeSelect.value = themeName;
+            return true;
+        }
+        
+        // Save to local storage
+        function saveData() {
+            localStorage.setItem('gola_inventory', JSON.stringify(inventory));
+            updateDashboard();
+            renderInventory();
+            updateReports();
+        }
+
+        // Reset Demo
+        function resetData() {
+            if(confirm('Are you sure you want to reset all data to default?')) {
+                inventory = [...defaultInventory];
+                sales = [...defaultSales];
+                saveData();
+                saveSales();
+                showScreen('screen-dashboard');
+            }
+        }
+
+        // --- NAVIGATION ---
+        function showScreen(screenId) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById(screenId).classList.add('active');
+
+            // Manage Nav
+            const nav = document.getElementById('bottom-nav');
+            if (screenId === 'screen-login' || screenId === 'screen-add-item') {
+                nav.classList.add('hidden');
+            } else {
+                nav.classList.remove('hidden');
+            }
+
+            // Update active icon
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('text-brandAccent');
+                btn.classList.add('text-brandText');
+            });
+            
+            const navMap = { 'screen-dashboard': 0, 'screen-inventory': 1, 'screen-sales': 2, 'screen-suppliers': 3, 'screen-settings': 4, 'screen-reports': 0 };
+            if (navMap[screenId] !== undefined) {
+                document.querySelectorAll('.nav-btn')[navMap[screenId]].classList.add('text-brandAccent');
+                document.querySelectorAll('.nav-btn')[navMap[screenId]].classList.remove('text-brandText');
+            }
+
+            if (screenId === 'screen-sales') renderSales();
+            if (screenId === 'screen-suppliers') renderSuppliers();
+            if (screenId === 'screen-reports') renderAnalytics();
+        }
+
+        function login() {
+            const intro = document.getElementById('screen-login');
+            const button = document.getElementById('intro-enter-button');
+            if (button.disabled || intro.classList.contains('fade-out')) return;
+
+            intro.classList.add('fade-out');
+            button.disabled = true;
+            window.setTimeout(() => showScreen('screen-dashboard'), 300);
+        }
+
+        // --- ADD ITEM LOGIC ---
+        function handleAddItem(e) {
+            e.preventDefault();
+            
+            const newItem = {
+                id: Date.now(),
+                name: document.getElementById('add-name').value,
+                cat: document.getElementById('add-cat').value,
+                model: document.getElementById('add-model').value || 'N/A',
+                buy: Number(document.getElementById('add-buy').value),
+                sell: Number(document.getElementById('add-sell').value),
+                status: 'In Stock',
+                icon: 'fa-box',
+                color: 'theme-info',
+                seller: document.getElementById('add-seller').value.trim(),
+                sellerPhone: document.getElementById('add-seller-phone').value.trim()
+            };
+
+            inventory.unshift(newItem); // Add to top
+            saveData();
+            
+            // Reset form & go back
+            e.target.reset();
+            alert('Item added successfully!');
+            showScreen('screen-inventory');
+        }
+
+        // --- DELETE ITEM LOGIC ---
+        function deleteItem(id, event) {
+            event.stopPropagation(); // Prevent opening sell modal
+            if(confirm('Delete this item from inventory?')) {
+                inventory = inventory.filter(item => item.id !== id);
+                saveData();
+            }
+        }
+
+        // --- RENDER INVENTORY ---
+        function escapeHtml(value) {
+            return String(value).replace(/[&<>"']/g, character => ({
+                '&': '&amp;',
+                '<': '&lt;',
+                '>': '&gt;',
+                '"': '&quot;',
+                "'": '&#39;'
+            })[character]);
+        }
+
+        function renderInventory() {
+            const list = document.getElementById('inventory-list');
+            const search = document.getElementById('search-input').value.toLowerCase();
+            list.innerHTML = '';
+            
+            const filtered = inventory.filter(i => i.name.toLowerCase().includes(search) || i.model.toLowerCase().includes(search) || i.cat.toLowerCase().includes(search) || (i.seller || '').toLowerCase().includes(search) || (i.sellerPhone || '').includes(search));
+
+            if(filtered.length === 0) {
+                document.getElementById('empty-inventory').classList.remove('hidden');
+            } else {
+                document.getElementById('empty-inventory').classList.add('hidden');
+            }
+            
+            filtered.forEach(item => {
+                const statusColor = item.status === 'In Stock' ? 'theme-badge-success' :
+                                  item.status === 'Sold' ? 'theme-badge-danger' : 'theme-badge-warning';
+                const iconColor = {
+                    'text-blue-400': 'theme-info',
+                    'text-gray-400': 'theme-neutral',
+                    'text-green-400': 'theme-success',
+                    'text-red-400': 'theme-danger',
+                    'text-brandAccent': 'text-brandAccent',
+                    'theme-info': 'theme-info',
+                    'theme-neutral': 'theme-neutral',
+                    'theme-success': 'theme-success',
+                    'theme-danger': 'theme-danger'
+                }[item.color] || 'theme-info';
+                
+                const profit = item.sell - item.buy;
+                const supplier = item.seller ? escapeHtml(item.seller) : 'Not provided';
+                const supplierPhone = item.sellerPhone ? escapeHtml(item.sellerPhone) : '';
+
+                list.innerHTML += `
+                    <div class="bg-brandCard p-4 rounded-2xl border border-brandCardBorder flex gap-4 transition shadow-sm relative overflow-hidden ${item.status === 'Sold' ? 'opacity-70' : ''}">
+                        <div class="w-16 h-16 bg-brandCardElevated rounded-xl flex items-center justify-center border border-brandBorder shrink-0">
+                            <i class="fa-solid ${item.icon} text-2xl ${iconColor}"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="flex justify-between items-start mb-1">
+                                <h3 class="font-bold text-sm text-brandTextHighlight line-clamp-1">${item.name}</h3>
+                                <span class="text-[9px] px-2 py-0.5 rounded border font-bold tracking-wide uppercase ${statusColor}">${item.status}</span>
+                            </div>
+                            <p class="text-xs text-brandText mb-2">${item.model} · ${item.cat}</p>
+                            <div class="mb-3 rounded-xl bg-brandBackgroundSecondary px-3 py-2">
+                                <p class="text-[10px] uppercase tracking-wide text-brandText">Supplier / Source</p>
+                                <p class="text-xs font-semibold text-brandTextHighlight">${supplier}</p>
+                                ${supplierPhone ? `<p class="mt-1 text-[10px] text-brandText"><i class="fa-solid fa-phone mr-1" aria-hidden="true"></i>${supplierPhone}</p>` : ''}
+                            </div>
+                            <div class="flex justify-between items-end">
+                                <div>
+                                    <p class="text-[10px] text-brandText">Buy: ₹${item.buy.toLocaleString()}</p>
+                                    <p class="text-sm font-bold text-brandTextHighlight">Sell: ₹${item.sell.toLocaleString()}</p>
+                                </div>
+                                ${item.status !== 'Sold' ? 
+                                    `<button onclick="openSellModal(${item.id})" class="bg-brandAccent text-on-accent px-3 py-1.5 rounded-lg text-xs font-bold active:scale-95 transition">Sell</button>` : 
+                                    `<span class="text-[10px] font-bold theme-success">+₹${profit.toLocaleString()} Profit</span>`
+                                }
+                            </div>
+                        </div>
+                        <!-- Delete Button (Top Right Absolute) -->
+                        <button onclick="deleteItem(${item.id}, event)" class="theme-danger-button absolute -top-2 -right-2 w-8 h-8 flex items-center justify-center bg-brandBackgroundSecondary rounded-full border border-brandBorder">
+                            <i class="fa-solid fa-xmark text-xs"></i>
+                        </button>
+                    </div>
+                `;
+            });
+        }
+
+        function renderSales() {
+            const list = document.getElementById('sales-list');
+            const totalDue = sales.reduce((total, sale) => total + Math.max(0, Number(sale.price) - Number(sale.paidAmount || 0)), 0);
+            document.getElementById('sales-due-total').textContent = `₹${totalDue.toLocaleString('en-IN')}`;
+            const sortedSales = [...sales].sort((first, second) => new Date(second.date) - new Date(first.date));
+            if (sortedSales.length === 0) {
+                list.innerHTML = '<div class="text-center text-brandText mt-10"><i class="fa-solid fa-receipt text-4xl mb-3 opacity-50"></i><p>No sales recorded yet.</p></div>';
+                return;
+            }
+
+            list.innerHTML = sortedSales.map(sale => {
+                const date = new Date(sale.date);
+                const dateLabel = Number.isNaN(date.getTime()) ? 'Date unavailable' : date.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+                const paymentColor = sale.paymentStatus === 'Paid' ? 'theme-badge-success' : 'theme-badge-warning';
+                const paidAmount = Number(sale.paidAmount) || 0;
+                const dueAmount = Math.max(0, Number(sale.price) - paidAmount);
+                return `
+                    <article class="bg-brandCard p-4 rounded-2xl border border-brandCardBorder shadow-sm">
+                        <div class="flex justify-between items-start gap-3 mb-3">
+                            <div>
+                                <h3 class="font-bold text-sm">${escapeHtml(sale.itemName)}</h3>
+                                <p class="text-xs text-brandText mt-1">${escapeHtml(dateLabel)}</p>
+                            </div>
+                            <span class="text-sm font-bold text-brandTextHighlight">₹${Number(sale.price).toLocaleString('en-IN')}</span>
+                        </div>
+                        <div class="flex justify-between items-end gap-3">
+                            <div>
+                                <p class="text-xs text-brandText">${escapeHtml(sale.buyerName)}</p>
+                                <p class="text-xs text-brandText">${escapeHtml(sale.buyerPhone || 'Phone not provided')}</p>
+                                <span class="inline-block mt-2 rounded-full px-2.5 py-1 text-[10px] font-bold ${paymentColor}">${escapeHtml(sale.paymentStatus)}</span>
+                                <p class="mt-2 text-[10px] text-brandText">Paid ₹${paidAmount.toLocaleString('en-IN')} · Due <span class="${dueAmount > 0 ? 'theme-warning' : 'theme-success'}">₹${dueAmount.toLocaleString('en-IN')}</span></p>
+                            </div>
+                            <div class="flex flex-col gap-2">
+                                ${dueAmount > 0 ? `<button onclick="openPaymentModal(${Number(sale.id)})" class="theme-success-soft px-3 py-2 rounded-lg text-xs font-bold">Record payment</button>` : ''}
+                                <button onclick="openReceipt(${Number(sale.id)})" class="bg-brandAccent text-on-accent px-3 py-2 rounded-lg text-xs font-bold">
+                                    <i class="fa-solid fa-receipt mr-1"></i> Receipt
+                                </button>
+                            </div>
+                        </div>
+                    </article>`;
+            }).join('');
+        }
+
+        function renderSuppliers() {
+            const list = document.getElementById('suppliers-list');
+            const suppliers = new Map();
+            inventory.forEach(item => {
+                if (!item.seller) return;
+                const key = `${item.seller}|${item.sellerPhone || ''}`;
+                if (!suppliers.has(key)) {
+                    suppliers.set(key, { name: item.seller, phone: item.sellerPhone || '', items: [] });
+                }
+                suppliers.get(key).items.push(item.name);
+            });
+
+            if (suppliers.size === 0) {
+                list.innerHTML = '<div class="text-center text-brandText mt-10"><i class="fa-solid fa-address-book text-4xl mb-3 opacity-50"></i><p>No supplier details available.</p></div>';
+                return;
+            }
+
+            list.innerHTML = Array.from(suppliers.values()).map(supplier => `
+                <article class="bg-brandCard p-4 rounded-2xl border border-brandCardBorder shadow-sm">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-brandAccent/15 text-brandAccent flex items-center justify-center">
+                            <i class="fa-solid fa-user-tie"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm">${escapeHtml(supplier.name)}</h3>
+                            <p class="text-xs text-brandText">${escapeHtml(supplier.phone || 'Phone not provided')}</p>
+                        </div>
+                    </div>
+                    <p class="mt-3 border-t border-brandDivider pt-3 text-xs text-brandText">Items: ${supplier.items.map(escapeHtml).join(', ')}</p>
+                </article>`).join('');
+        }
+
+        function saveSales() {
+            localStorage.setItem('gola_sales', JSON.stringify(sales));
+            renderSales();
+            renderAnalytics();
+        }
+
+        function openReceipt(saleId) {
+            const sale = sales.find(record => Number(record.id) === Number(saleId));
+            if (!sale) return;
+
+            const date = new Date(sale.date);
+            document.getElementById('receipt-id').textContent = `GOLA-${sale.id}`;
+            document.getElementById('receipt-date').textContent = Number.isNaN(date.getTime()) ? 'Date unavailable' : date.toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+            document.getElementById('receipt-buyer').textContent = sale.buyerName;
+            document.getElementById('receipt-phone').textContent = sale.buyerPhone || 'Phone not provided';
+            document.getElementById('receipt-item').textContent = sale.itemName;
+            document.getElementById('receipt-price').textContent = `₹${Number(sale.price).toLocaleString('en-IN')}`;
+            document.getElementById('receipt-paid').textContent = `₹${Number(sale.paidAmount || 0).toLocaleString('en-IN')}`;
+            document.getElementById('receipt-due').textContent = `₹${Math.max(0, Number(sale.price) - Number(sale.paidAmount || 0)).toLocaleString('en-IN')}`;
+            document.getElementById('receipt-payment').textContent = sale.paymentStatus;
+            document.getElementById('receipt-feedback').classList.add('hidden');
+            document.getElementById('receipt-feedback').textContent = '';
+            document.getElementById('receipt-modal').dataset.saleId = sale.id;
+
+            const modal = document.getElementById('receipt-modal');
+            modal.classList.remove('hidden');
+            window.setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                document.getElementById('receipt-card').classList.remove('scale-95');
+            }, 10);
+        }
+
+        function closeReceipt() {
+            const modal = document.getElementById('receipt-modal');
+            modal.classList.add('opacity-0');
+            document.getElementById('receipt-card').classList.add('scale-95');
+            window.setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function printReceipt() {
+            const message = document.getElementById('receipt-feedback');
+            message.textContent = printerConnected
+                ? 'Receipt sent to the connected GOLA Bluetooth printer.'
+                : 'Printer not connected. Connect a printer in Settings to print.';
+            message.classList.remove('hidden');
+        }
+
+        function shareReceipt() {
+            const saleId = document.getElementById('receipt-modal').dataset.saleId;
+            const sale = sales.find(record => Number(record.id) === Number(saleId));
+            if (!sale) return;
+
+            const message = document.getElementById('receipt-feedback');
+            message.textContent = sale.buyerPhone
+                ? `Receipt ready to share with ${sale.buyerName} at ${sale.buyerPhone} (WhatsApp demo).`
+                : 'Receipt ready to share; no buyer phone number was saved (WhatsApp demo).';
+            message.classList.remove('hidden');
+        }
+
+        function openPaymentModal(saleId) {
+            const sale = sales.find(record => Number(record.id) === Number(saleId));
+            if (!sale) return;
+
+            const dueAmount = Math.max(0, Number(sale.price) - Number(sale.paidAmount || 0));
+            document.getElementById('payment-sale-id').value = sale.id;
+            document.getElementById('payment-buyer-name').textContent = `${sale.buyerName} · ${sale.itemName}`;
+            document.getElementById('payment-balance').textContent = `₹${dueAmount.toLocaleString('en-IN')}`;
+            const amountInput = document.getElementById('payment-amount');
+            amountInput.value = dueAmount;
+            amountInput.max = dueAmount;
+
+            const modal = document.getElementById('payment-modal');
+            modal.classList.remove('hidden');
+            window.setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('.modal-content').classList.remove('translate-y-full');
+            }, 10);
+        }
+
+        function closePaymentModal() {
+            const modal = document.getElementById('payment-modal');
+            modal.classList.add('opacity-0');
+            modal.querySelector('.modal-content').classList.add('translate-y-full');
+            window.setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function recordPayment(event) {
+            event.preventDefault();
+            const saleId = Number(document.getElementById('payment-sale-id').value);
+            const paymentAmount = Number(document.getElementById('payment-amount').value);
+            const sale = sales.find(record => Number(record.id) === saleId);
+            if (!sale) return;
+
+            const dueAmount = Math.max(0, Number(sale.price) - Number(sale.paidAmount || 0));
+            const amountInput = document.getElementById('payment-amount');
+            if (!Number.isFinite(paymentAmount) || paymentAmount <= 0 || paymentAmount > dueAmount) {
+                amountInput.setCustomValidity(`Enter an amount from ₹1 to ₹${dueAmount}.`);
+                amountInput.reportValidity();
+                return;
+            }
+
+            amountInput.setCustomValidity('');
+            sale.paidAmount = Number(sale.paidAmount || 0) + paymentAmount;
+            sale.paymentStatus = sale.paidAmount >= Number(sale.price) ? 'Paid' : 'Partial';
+            saveSales();
+            closePaymentModal();
+            event.target.reset();
+        }
+
+        function updatePrinterUI() {
+            const status = document.getElementById('printer-status');
+            const button = document.getElementById('printer-connect-button');
+            status.textContent = printerConnected ? 'Connected: GOLA Thermal Printer' : 'Not connected';
+            status.className = printerConnected ? 'text-xs theme-success' : 'text-xs text-brandText';
+            button.textContent = printerConnected ? 'Disconnect Printer' : 'Find Bluetooth Printer';
+        }
+
+        function togglePrinterConnection() {
+            const status = document.getElementById('printer-status');
+            const button = document.getElementById('printer-connect-button');
+            if (printerConnected) {
+                printerConnected = false;
+                localStorage.setItem('gola_printer_connected', 'false');
+                updatePrinterUI();
+                return;
+            }
+
+            button.disabled = true;
+            button.textContent = 'Searching for printers...';
+            status.textContent = 'Searching for nearby Bluetooth printers...';
+            window.setTimeout(() => {
+                printerConnected = true;
+                localStorage.setItem('gola_printer_connected', 'true');
+                button.disabled = false;
+                updatePrinterUI();
+            }, 1200);
+        }
+
+        // --- DASHBOARD & REPORTS ---
+        function updateDashboard() {
+            const availableItems = inventory.filter(i => i.status === 'In Stock');
+            const totalValue = availableItems.reduce((sum, item) => sum + item.sell, 0);
+            const potentialProfit = availableItems.reduce((sum, item) => sum + (item.sell - item.buy), 0);
+            
+            // Mock Today's Sales (in a real app, this would sum today's sales)
+            const soldItems = inventory.filter(i => i.status === 'Sold');
+            const todaySales = soldItems.reduce((sum, item) => sum + item.sell, 0);
+
+            document.getElementById('dash-total-value').innerText = `₹${totalValue.toLocaleString()}`;
+            document.getElementById('dash-total-items').innerText = availableItems.length;
+            document.getElementById('dash-today-sales').innerText = `₹${todaySales.toLocaleString()}`;
+            
+            // Reports
+            document.getElementById('report-total-profit').innerText = `₹${potentialProfit.toLocaleString()}`;
+            document.getElementById('report-total-buy').innerText = `₹${inventory.reduce((sum, item) => sum + item.buy, 0).toLocaleString()}`;
+            document.getElementById('report-total-sell').innerText = `₹${inventory.reduce((sum, item) => sum + item.sell, 0).toLocaleString()}`;
+
+            // Categories Bars
+            const total = inventory.length || 1;
+            const engineCount = inventory.filter(i => i.cat === 'Engine').length;
+            const bodyCount = inventory.filter(i => i.cat === 'Body Part').length;
+            const tyreCount = inventory.filter(i => i.cat === 'Tyre').length;
+
+            document.getElementById('cat-engine-count').innerText = `${engineCount} items`;
+            document.getElementById('cat-body-count').innerText = `${bodyCount} items`;
+            document.getElementById('cat-tyre-count').innerText = `${tyreCount} items`;
+
+            document.getElementById('bar-engine').style.width = `${(engineCount/total)*100}%`;
+            document.getElementById('bar-body').style.width = `${(bodyCount/total)*100}%`;
+            document.getElementById('bar-tyre').style.width = `${(tyreCount/total)*100}%`;
+        }
+
+        function updateReports() { updateDashboard(); } // Just alias for now
+
+        function renderAnalytics() {
+            const fromDate = document.getElementById('analytics-from').value;
+            const toDate = document.getElementById('analytics-to').value;
+            const filteredSales = sales.filter(sale => {
+                const date = new Date(sale.date);
+                if (Number.isNaN(date.getTime())) return false;
+                const localDate = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, '0')}-${String(date.getDate()).padStart(2, '0')}`;
+                return (!fromDate || localDate >= fromDate) && (!toDate || localDate <= toDate);
+            });
+
+            const revenue = filteredSales.reduce((total, sale) => total + Number(sale.price || 0), 0);
+            const cost = filteredSales.reduce((total, sale) => total + Number(sale.cost || 0), 0);
+            const paid = filteredSales.reduce((total, sale) => total + Number(sale.paidAmount || 0), 0);
+            const due = filteredSales.reduce((total, sale) => total + Math.max(0, Number(sale.price || 0) - Number(sale.paidAmount || 0)), 0);
+            const profit = revenue - cost;
+
+            document.getElementById('analytics-revenue').textContent = `₹${revenue.toLocaleString('en-IN')}`;
+            document.getElementById('analytics-cost').textContent = `₹${cost.toLocaleString('en-IN')}`;
+            const profitElement = document.getElementById('analytics-profit');
+            profitElement.textContent = `${profit < 0 ? '-' : ''}₹${Math.abs(profit).toLocaleString('en-IN')}`;
+            profitElement.className = `font-bold ${profit < 0 ? 'theme-danger' : 'theme-success'}`;
+            document.getElementById('analytics-paid').textContent = `₹${paid.toLocaleString('en-IN')}`;
+            document.getElementById('analytics-due').textContent = `₹${due.toLocaleString('en-IN')}`;
+
+            const itemTotals = new Map();
+            filteredSales.forEach(sale => {
+                const current = itemTotals.get(sale.itemName) || { count: 0, revenue: 0 };
+                current.count += 1;
+                current.revenue += Number(sale.price || 0);
+                itemTotals.set(sale.itemName, current);
+            });
+            const topItems = Array.from(itemTotals.entries()).sort((first, second) =>
+                second[1].count - first[1].count || second[1].revenue - first[1].revenue
+            );
+            const topList = document.getElementById('top-selling-list');
+            topList.innerHTML = topItems.length
+                ? topItems.map(([name, totals], index) => `
+                    <div class="flex justify-between items-center gap-3 border-b border-brandDivider last:border-0 pb-3 last:pb-0">
+                        <div>
+                            <p class="text-sm font-semibold"><span class="text-brandAccent mr-2">${index + 1}.</span>${escapeHtml(name)}</p>
+                            <p class="text-xs text-brandText">${totals.count} sale${totals.count === 1 ? '' : 's'}</p>
+                        </div>
+                        <p class="text-sm font-bold">₹${totals.revenue.toLocaleString('en-IN')}</p>
+                    </div>`).join('')
+                : '<p class="text-sm text-brandText">No sales in this date range.</p>';
+        }
+
+        function resetAnalyticsFilters() {
+            document.getElementById('analytics-from').value = '';
+            document.getElementById('analytics-to').value = '';
+            renderAnalytics();
+        }
+
+        function updateWhatsAppUI() {
+            const status = document.getElementById('whatsapp-alert-status');
+            const button = document.getElementById('whatsapp-toggle');
+            status.textContent = whatsappAlertsEnabled ? 'Enabled (demo)' : 'Disabled';
+            status.className = whatsappAlertsEnabled ? 'text-xs theme-success' : 'text-xs text-brandText';
+            button.textContent = whatsappAlertsEnabled ? 'Turn off alerts' : 'Turn on alerts';
+            document.getElementById('whatsapp-alert-preview').textContent =
+                localStorage.getItem('gola_whatsapp_last_alert') || 'No new alerts. Try a test alert.';
+        }
+
+        function toggleWhatsAppAlerts() {
+            whatsappAlertsEnabled = !whatsappAlertsEnabled;
+            localStorage.setItem('gola_whatsapp_alerts', String(whatsappAlertsEnabled));
+            updateWhatsAppUI();
+        }
+
+        function simulateWhatsAppAlert() {
+            const preview = document.getElementById('whatsapp-alert-preview');
+            if (!whatsappAlertsEnabled) {
+                preview.textContent = 'Alerts are disabled. Turn them on to receive demo alerts.';
+                return;
+            }
+            if (sales.length === 0) {
+                preview.textContent = 'No sales are available for an alert yet.';
+                return;
+            }
+
+            const sale = sales[0];
+            const alertText = `New sale: ${sale.itemName} · ${sale.buyerName} · ₹${Number(sale.price).toLocaleString('en-IN')}`;
+            localStorage.setItem('gola_whatsapp_last_alert', alertText);
+            preview.textContent = alertText;
+        }
+
+        // --- SELL MODAL LOGIC ---
+        function setPaidAmountFromStatus() {
+            const price = Number(document.getElementById('sell-price').value) || 0;
+            const paymentStatus = document.getElementById('sell-payment').value;
+            const paidInput = document.getElementById('sell-paid-amount');
+            paidInput.max = price;
+            if (paymentStatus === 'Paid') paidInput.value = price;
+            else if (paymentStatus === 'Unpaid') paidInput.value = 0;
+            else paidInput.value = Math.round(price / 2);
+            syncSalePaymentStatus();
+        }
+
+        function syncSalePaymentStatus() {
+            const price = Number(document.getElementById('sell-price').value) || 0;
+            const paidAmount = Number(document.getElementById('sell-paid-amount').value) || 0;
+            const paidInput = document.getElementById('sell-paid-amount');
+            paidInput.max = price;
+            document.getElementById('sell-payment').value = paidAmount >= price && price > 0
+                ? 'Paid'
+                : paidAmount <= 0
+                    ? 'Unpaid'
+                    : 'Partial';
+        }
+
+        function openSellModal(id) {
+            const item = inventory.find(i => i.id === id);
+            if(!item) return;
+            
+            document.getElementById('sell-item-id').value = item.id;
+            document.getElementById('sell-item-name').innerText = item.name;
+            document.getElementById('sell-buyer-name').value = '';
+            document.getElementById('sell-buyer-phone').value = '';
+            document.getElementById('sell-price').value = item.sell; // Default to listed price
+            document.getElementById('sell-payment').value = 'Paid';
+            setPaidAmountFromStatus();
+            
+            const modal = document.getElementById('sell-modal');
+            modal.classList.remove('hidden');
+            // Trigger animation
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modal.querySelector('.modal-content').classList.remove('translate-y-full');
+            }, 10);
+        }
+
+        function closeSellModal() {
+            const modal = document.getElementById('sell-modal');
+            modal.classList.add('opacity-0');
+            modal.querySelector('.modal-content').classList.add('translate-y-full');
+            setTimeout(() => modal.classList.add('hidden'), 300);
+        }
+
+        function confirmSale(e) {
+            e.preventDefault();
+            const id = Number(document.getElementById('sell-item-id').value);
+            const finalPrice = Number(document.getElementById('sell-price').value);
+            const buyer = document.getElementById('sell-buyer-name').value.trim();
+            const buyerPhone = document.getElementById('sell-buyer-phone').value.trim();
+            const paidAmount = Number(document.getElementById('sell-paid-amount').value);
+            const paidInput = document.getElementById('sell-paid-amount');
+            paidInput.setCustomValidity('');
+            if (!Number.isFinite(finalPrice) || finalPrice <= 0 || !Number.isFinite(paidAmount) || paidAmount < 0 || paidAmount > finalPrice) {
+                paidInput.setCustomValidity('Amount received must be between ₹0 and the final sale price.');
+                paidInput.reportValidity();
+                return;
+            }
+            const paymentStatus = paidAmount >= finalPrice ? 'Paid' : paidAmount === 0 ? 'Unpaid' : 'Partial';
+            
+            // Update item in inventory
+            const index = inventory.findIndex(i => i.id === id);
+            if(index !== -1) {
+                const sale = {
+                    id: Date.now(),
+                    itemId: id,
+                    itemName: inventory[index].name,
+                    buyerName: buyer,
+                    buyerPhone,
+                    price: finalPrice,
+                    paidAmount,
+                    cost: Number(inventory[index].buy) || 0,
+                    paymentStatus,
+                    date: new Date().toISOString()
+                };
+                inventory[index].status = 'Sold';
+                inventory[index].sell = finalPrice; // Update with final negotiated price
+                sales.unshift(sale);
+                saveData();
+                saveSales();
+                if (whatsappAlertsEnabled) simulateWhatsAppAlert();
+
+                closeSellModal();
+                e.target.reset();
+                window.setTimeout(() => openReceipt(sale.id), 310);
+            }
+        }
+
+        // Initialize
+        document.getElementById('theme-select').value = document.documentElement.dataset.theme;
+        window.setTimeout(() => {
+            const footer = document.getElementById('intro-footer');
+            const button = document.getElementById('intro-enter-button');
+            footer.classList.add('is-ready');
+            document.getElementById('intro-loading').textContent = 'Ready when you are';
+            button.disabled = false;
+            button.querySelector('span').textContent = 'Enter App';
+        }, 1500);
+
+        updateDashboard();
+        renderInventory();
+        renderSales();
+        renderSuppliers();
+        updatePrinterUI();
+        renderAnalytics();
+        updateWhatsAppUI();
+
+    </script>
+</body>
+</html>
